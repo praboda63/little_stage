@@ -1,0 +1,17 @@
+
+services:
+  database:
+    image: postgres:18
+    container_name: littlestage-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: littlestage
+      POSTGRES_PASSWORD: change_this_password
+      POSTGRES_DB: littlestage_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
